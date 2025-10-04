@@ -28,14 +28,14 @@ const Index = () => {
               Transforming paper-based attendance into intelligent insights with AI-powered analysis
             </p>
             <div className="flex gap-4 justify-center pt-6">
-              <Link to="/faculty">
+              <Link to="/faculty/login">
                 <Button size="lg" variant="secondary" className="text-lg">
                   <Users className="mr-2 h-5 w-5" />
                   Faculty Portal
                 </Button>
               </Link>
-              <Link to="/student">
-                <Button size="lg" variant="outline" className="text-lg border-primary-foreground/20 text-primary-foreground hover:bg-white/10">
+              <Link to="/student/login">
+                <Button size="lg" variant="secondary" className="text-lg">
                   <GraduationCap className="mr-2 h-5 w-5" />
                   Student Portal
                 </Button>

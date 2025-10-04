@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Upload, MessageSquare, FileSpreadsheet, AlertCircle, Menu } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { Upload, MessageSquare, FileSpreadsheet, AlertCircle, Menu, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -7,9 +8,43 @@ import UploadSection from "@/components/faculty/UploadSection";
 import AIAssistant from "@/components/faculty/AIAssistant";
 import ReportsSection from "@/components/faculty/ReportsSection";
 import EventCardsSection from "@/components/faculty/EventCardsSection";
+import EventApprovalRequests from "@/components/faculty/EventApprovalRequests";
+import EventCreation from "@/components/faculty/EventCreation";
+import NotificationCenter from "@/components/shared/NotificationCenter";
+import { useAuth } from "@/contexts/AuthContext";
+import { useData } from "@/contexts/DataContext";
 
 const FacultyPortal = () => {
   const [activeTab, setActiveTab] = useState("upload");
+  const { user, logout, isAuthenticated, isLoading } = useAuth();
+  const { eventRequests } = useData();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      navigate("/faculty/login");
+    }
+  }, [isAuthenticated, isLoading, navigate]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -23,10 +58,18 @@ const FacultyPortal = () => {
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-foreground">Faculty Portal</h1>
-                <p className="text-sm text-muted-foreground">Computer Engineering Department</p>
+                <p className="text-sm text-muted-foreground">
+                  Welcome, {user?.firstName} {user?.lastName}
+                </p>
               </div>
             </div>
-            <Button variant="outline">Sign Out</Button>
+            <div className="flex items-center gap-2">
+              <NotificationCenter />
+              <Button variant="outline" onClick={handleLogout} className="gap-2">
+                <LogOut className="w-4 h-4" />
+                Sign Out
+              </Button>
+            </div>
           </div>
         </div>
       </header>
@@ -34,7 +77,7 @@ const FacultyPortal = () => {
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
+          <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid">
             <TabsTrigger value="upload" className="gap-2">
               <Upload className="w-4 h-4" />
               Upload
@@ -51,6 +94,15 @@ const FacultyPortal = () => {
               <AlertCircle className="w-4 h-4" />
               Event Cards
             </TabsTrigger>
+            <TabsTrigger value="approvals" className="gap-2 relative">
+              <AlertCircle className="w-4 h-4" />
+              Approvals
+              {eventRequests.filter(req => req.status === 'pending').length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {eventRequests.filter(req => req.status === 'pending').length}
+                </span>
+              )}
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="upload" className="space-y-6">
@@ -66,7 +118,11 @@ const FacultyPortal = () => {
           </TabsContent>
 
           <TabsContent value="events" className="space-y-6">
-            <EventCardsSection />
+            <EventCreation />
+          </TabsContent>
+
+          <TabsContent value="approvals" className="space-y-6">
+            <EventApprovalRequests />
           </TabsContent>
         </Tabs>
       </main>

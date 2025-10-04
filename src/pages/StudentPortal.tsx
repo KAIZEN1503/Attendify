@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Award, Upload, Bell, TrendingUp } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { Award, Upload, Bell, TrendingUp, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import TierBadge from "@/components/student/TierBadge";
@@ -9,14 +10,46 @@ import NotificationPanel from "@/components/student/NotificationPanel";
 import AttendanceTrend from "@/components/student/AttendanceTrend";
 import Leaderboard from "@/components/student/Leaderboard";
 import AttendanceChart from "@/components/student/AttendanceChart";
+import EventAttendanceApplication from "@/components/student/EventAttendanceApplication";
+import AttendanceRecords from "@/components/student/AttendanceRecords";
+import NotificationCenter from "@/components/shared/NotificationCenter";
+import { useAuth } from "@/contexts/AuthContext";
 
 const StudentPortal = () => {
   const [showNotifications, setShowNotifications] = useState(false);
+  const { user, logout, isAuthenticated, isLoading } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      navigate("/student/login");
+    }
+  }, [isAuthenticated, isLoading, navigate]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   // Mock student data
   const studentData = {
-    name: "Arjun Kumar",
-    rollNo: "CE21045",
+    name: `${user?.firstName} ${user?.lastName}`,
+    rollNo: user?.rollNumber || "CE21045",
     totalAttendance: 78.5,
     subjects: [
       { name: "Data Structures", attendance: 85, total: 30, present: 25 },
@@ -37,16 +70,11 @@ const StudentPortal = () => {
               <p className="text-sm text-muted-foreground">{studentData.rollNo}</p>
             </div>
             <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                size="icon"
-                onClick={() => setShowNotifications(!showNotifications)}
-                className="relative"
-              >
-                <Bell className="w-5 h-5" />
-                <span className="absolute -top-1 -right-1 w-3 h-3 bg-destructive rounded-full" />
+              <NotificationCenter />
+              <Button variant="outline" onClick={handleLogout} className="gap-2">
+                <LogOut className="w-4 h-4" />
+                Sign Out
               </Button>
-              <Button variant="outline">Sign Out</Button>
             </div>
           </div>
         </div>
@@ -106,6 +134,16 @@ const StudentPortal = () => {
             <AttendanceTrend subjects={studentData.subjects} />
             <Leaderboard />
           </div>
+        </div>
+
+        {/* Attendance Records from Faculty Uploads */}
+        <div className="mt-8">
+          <AttendanceRecords />
+        </div>
+
+        {/* Event Attendance Applications Section */}
+        <div className="mt-8">
+          <EventAttendanceApplication />
         </div>
       </main>
 
