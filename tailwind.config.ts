@@ -31,6 +31,14 @@ export default {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
@@ -57,6 +65,19 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        tier: {
+          ninja: "hsl(var(--tier-ninja))",
+          samurai: "hsl(var(--tier-samurai))",
+          sensei: "hsl(var(--tier-sensei))",
+          elite: "hsl(var(--tier-elite))",
+        },
+      },
+      backgroundImage: {
+        'gradient-primary': 'var(--gradient-primary)',
+        'gradient-tier-ninja': 'var(--gradient-tier-ninja)',
+        'gradient-tier-samurai': 'var(--gradient-tier-samurai)',
+        'gradient-tier-sensei': 'var(--gradient-tier-sensei)',
+        'gradient-tier-elite': 'var(--gradient-tier-elite)',
       },
       borderRadius: {
         lg: "var(--radius)",
