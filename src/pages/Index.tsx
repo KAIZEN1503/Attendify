@@ -2,14 +2,19 @@ import { Link } from "react-router-dom";
 import { GraduationCap, Users, BarChart3, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import heroImage from "@/assets/hero-attendance.jpg";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-primary py-20 px-4">
-        <div className="absolute inset-0 bg-grid-white/5" />
-        <div className="container mx-auto max-w-6xl relative">
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-primary opacity-90" />
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-30"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        />
+        <div className="relative container mx-auto max-w-6xl px-4 py-20">
           <div className="text-center space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
             <div className="flex justify-center mb-6">
               <div className="p-4 bg-white/10 backdrop-blur-sm rounded-2xl">

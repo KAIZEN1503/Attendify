@@ -6,6 +6,9 @@ import TierBadge from "@/components/student/TierBadge";
 import AttendanceCard from "@/components/student/AttendanceCard";
 import EventCardUpload from "@/components/student/EventCardUpload";
 import NotificationPanel from "@/components/student/NotificationPanel";
+import AttendanceTrend from "@/components/student/AttendanceTrend";
+import Leaderboard from "@/components/student/Leaderboard";
+import AttendanceChart from "@/components/student/AttendanceChart";
 
 const StudentPortal = () => {
   const [showNotifications, setShowNotifications] = useState(false);
@@ -81,11 +84,12 @@ const StudentPortal = () => {
               </div>
             </Card>
 
+            <AttendanceChart />
             <EventCardUpload />
           </div>
 
-          {/* Right Column - Attendance Details */}
-          <div className="lg:col-span-2 space-y-6">
+          {/* Middle Column - Attendance Details */}
+          <div className="space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="text-2xl font-bold">Subject-wise Attendance</h2>
             </div>
@@ -95,6 +99,12 @@ const StudentPortal = () => {
                 <AttendanceCard key={idx} subject={subject} />
               ))}
             </div>
+          </div>
+
+          {/* Right Column - Trends & Leaderboard */}
+          <div className="space-y-6">
+            <AttendanceTrend subjects={studentData.subjects} />
+            <Leaderboard />
           </div>
         </div>
       </main>

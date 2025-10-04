@@ -2,6 +2,7 @@ import { FileSpreadsheet, Download, TrendingUp, AlertTriangle } from "lucide-rea
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import DepartmentSummary from "./DepartmentSummary";
 
 const ReportsSection = () => {
   const mockReports = [
@@ -40,6 +41,8 @@ const ReportsSection = () => {
           Export All
         </Button>
       </div>
+
+      <DepartmentSummary />
 
       <div className="grid md:grid-cols-3 gap-4">
         <Card className="p-6">
